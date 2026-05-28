@@ -1,0 +1,23 @@
+services:
+  jupyter:
+    build: .
+    container_name: jupyter
+    user: root
+    ports:
+      - "8888:8888"
+    volumes:
+      - "./work:/home/jovyan/work"
+      - "jupyter-config:/home/jovyan/.jupyter"
+      - "jupyter-local:/home/jovyan/.local"
+      - "jupyter-ipython:/home/jovyan/.ipython"
+    environment:
+      JUPYTER_TOKEN: "changeme"
+      JUPYTER_ENABLE_LAB: "yes"
+      CHOWN_EXTRA: "/home/jovyan/.jupyter,/home/jovyan/.local,/home/jovyan/.ipython"
+      CHOWN_EXTRA_OPTS: "-R"
+    restart: unless-stopped
+
+volumes:
+  jupyter-config:
+  jupyter-local:
+  jupyter-ipython:
